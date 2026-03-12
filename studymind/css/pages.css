@@ -1,0 +1,180 @@
+/* ============================================================
+   pages.css — Page-Specific Styles
+   StudyMind AI Study Planner
+   ============================================================ */
+
+/* ── Page Transitions ───────────────────────────────── */
+.page {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+.page.active { display: block; }
+
+/* ── Dashboard ──────────────────────────────────────── */
+#page-dashboard .stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* ── Schedule Page ──────────────────────────────────── */
+#page-schedule .schedule-tip {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-top: 4px;
+}
+
+/* ── Tasks Page ─────────────────────────────────────── */
+.task-filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.04em;
+}
+.filter-btn.active, .filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(0,212,255,0.07);
+}
+
+/* ── Pomodoro Timer ─────────────────────────────────── */
+.pomodoro-display {
+  text-align: center;
+  padding: 32px 16px;
+}
+
+.timer-circle {
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  position: relative;
+  background: var(--surface2);
+  box-shadow:
+    0 0 50px rgba(0, 212, 255, 0.08),
+    inset 0 0 40px rgba(0, 0, 0, 0.3);
+}
+
+.timer-circle::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) var(--prog, 100%), transparent 0%);
+  mask: radial-gradient(circle at center, transparent 91px, black 92px);
+  -webkit-mask: radial-gradient(circle at center, transparent 91px, black 92px);
+  transition: background 0.5s ease;
+}
+
+.timer-time {
+  font-family: 'Syne', sans-serif;
+  font-size: 50px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.timer-mode-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+.timer-info {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.timer-controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.mode-presets {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.pomodoro-log-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+.pomodoro-log-item:last-child { border-bottom: none; }
+.log-subject { color: var(--text-dim); }
+.log-time { color: var(--accent); }
+
+/* ── Analytics Page ─────────────────────────────────── */
+#page-analytics .analytics-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.subject-row {
+  margin-bottom: 14px;
+}
+.subject-row-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+.subject-pct { color: var(--accent); font-size: 11px; }
+
+/* ── Coach Page ─────────────────────────────────────── */
+#page-coach .coach-wrap {
+  max-width: 820px;
+}
+
+/* Scrollbar styling */
+.main::-webkit-scrollbar { width: 6px; }
+.main::-webkit-scrollbar-track { background: transparent; }
+.main::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+.main::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── Responsive overrides ───────────────────────────── */
+@media (max-width: 900px) {
+  #page-dashboard .stats-row,
+  #page-analytics .analytics-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  #page-dashboard .stats-row,
+  #page-analytics .analytics-stats {
+    grid-template-columns: 1fr;
+  }
+  .timer-circle { width: 170px; height: 170px; }
+  .timer-time { font-size: 40px; }
+}
